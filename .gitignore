@@ -1,25 +1,7 @@
-# Python
+env/
 __pycache__/
 *.py[cod]
-env/
-.venv/
-
-# Environment variables
 .env
-
-# Local documents and vector database
-data/
-chroma_db/
-documents/*.pdf
-
-# Testing and coverage
-.pytest_cache/
-.coverage
-htmlcov/
-
-# IDE
-.vscode/
-.idea/
-
-# OS
 .DS_Store
+vectorstore/
+data/processed/

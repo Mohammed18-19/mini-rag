@@ -1,27 +1,33 @@
+
 import ollama
 
+EMBEDDING_MODEL = "bge-m3"
+BATCH_SIZE = 8
 
-def generate_embeddings(chunks, model="bge-m3"):
+
+def embed_chunks(chunks: list[str]) -> list[list[float]]:
     """
-    Generate embeddings for document chunks using Ollama.
+    Generate embeddings using BGE-M3 in smaller batches.
     """
 
-    embedded_chunks = []
+    if not chunks:
+        return []
 
-    for chunk in chunks:
-        text = chunk["text"]
+    all_embeddings = []
+
+    for i in range(0, len(chunks), BATCH_SIZE):
+        batch = chunks[i:i + BATCH_SIZE]
 
         response = ollama.embed(
-            model=model,
-            input=text
+            model=EMBEDDING_MODEL,
+            input=batch,
         )
 
-        embedding = response["embeddings"][0]
+        all_embeddings.extend(response.embeddings)
 
-        embedded_chunks.append({
-            "text": text,
-            "metadata": chunk["metadata"].copy(),
-            "embedding": embedding
-        })
+        print(
+            f"Embedded {min(i + len(batch), len(chunks))}"
+            f"/{len(chunks)} chunks."
+        )
 
-    return embedded_chunks
+    return all_embeddings

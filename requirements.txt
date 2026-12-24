@@ -1,4 +1,5 @@
 ollama
 chromadb
 pymupdf
-pytest
+langchain-text-splitters
+chromadb
