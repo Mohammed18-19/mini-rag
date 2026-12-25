@@ -2,4 +2,4 @@ ollama
 chromadb
 pymupdf
 langchain-text-splitters
-chromadb
+rank-bm25
